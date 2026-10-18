@@ -3,6 +3,8 @@
 > [!NOTE]
 > 1. 仓库内工程均用 Rust 编写
 
+LaTeX 报告模板（`EXP` / `EC` / `CCP` 下各 `report(template)`）均 vendored `cqutreport.cls` 与 `cqutreportfonts.sty`，克隆本仓库即可编译。更新：在 `EXP/report(template)` 下执行 `bash scripts/sync-cqut-report-vendor.sh`（会同步到 EC/CCP 等模板目录）。
+
 ## 目录导航
 
 - `CCP/`：综合课程设计

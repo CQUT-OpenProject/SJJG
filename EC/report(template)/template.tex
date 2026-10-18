@@ -1,108 +1,8 @@
-\documentclass[12pt,a4paper]{article}
-
-\usepackage[top=2.45cm,bottom=2.15cm,left=2.65cm,right=2.65cm,headheight=18pt,headsep=0.55cm]{geometry}
-\usepackage{fontspec}
-\usepackage{xeCJK}
-\usepackage{graphicx}
-\usepackage{array}
-\usepackage{xcolor}
-\usepackage{fancyhdr}
-\usepackage{setspace}
-\usepackage{indentfirst}
-\usepackage{hyperref}
-\usepackage{amsmath}
-\usepackage{amssymb}
-\usepackage{multirow}
-\usepackage{diagbox}
-\usepackage{booktabs}
-\usepackage{tikz}
-\usepackage{tocloft}
-
-\newcommand{\SongtiName}{Songti SC}
-\IfFontExistsTF{Songti SC}{\renewcommand{\SongtiName}{Songti SC}}{%
-  \IfFontExistsTF{STSong}{\renewcommand{\SongtiName}{STSong}}{%
-    \IfFontExistsTF{SimSun}{\renewcommand{\SongtiName}{SimSun}}{\renewcommand{\SongtiName}{Noto Serif CJK SC}}}}
-
-\setmainfont{\SongtiName}
-\setCJKmainfont[AutoFakeBold=2.4]{\SongtiName}
-\setCJKsansfont[AutoFakeBold=2.4]{\SongtiName}
-\IfFontExistsTF{Menlo}{\setmonofont{Menlo}[Scale=MatchLowercase]}{\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]}
-\XeTeXlinebreaklocale "zh"
-\XeTeXlinebreakskip = 0pt plus 1pt
-\hypersetup{hidelinks}
-
-\definecolor{lightgray}{RGB}{218,218,218}
-
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\fontsize{10.5pt}{13pt}\selectfont 重庆理工大学}
-\fancyhead[R]{\fontsize{10.5pt}{13pt}\selectfont 《数据结构》实验案例}
-\renewcommand{\headrulewidth}{0.55pt}
-\fancyfoot[C]{\fontsize{10.5pt}{13pt}\selectfont\thepage}
-
-\setlength{\parindent}{2em}
-\setlength{\parskip}{0pt}
-\renewcommand{\baselinestretch}{1.0}
-\setcounter{tocdepth}{2}
-\renewcommand{\contentsname}{目录}
-\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
-\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
-\setlength{\cftsecindent}{0pt}
-\setlength{\cftsubsecindent}{1.35cm}
-\setlength{\cftsecnumwidth}{0pt}
-\setlength{\cftsubsecnumwidth}{0pt}
-\setlength{\cftbeforesecskip}{0.1cm}
-\setlength{\cftbeforesubsecskip}{-0.1cm}
-\renewcommand{\cftsecfont}{\fontsize{10.5pt}{12pt}\selectfont\bfseries}
-\renewcommand{\cftsecpagefont}{\fontsize{10.5pt}{12pt}\selectfont\bfseries}
-\renewcommand{\cftsubsecfont}{\fontsize{9.5pt}{10pt}\selectfont}
-\renewcommand{\cftsubsecpagefont}{\fontsize{9.5pt}{10pt}\selectfont}
-
-\newcommand{\blankline}{\rule{2.45cm}{0.4pt}}
-\newcommand{\expchapter}[1]{%
-  \phantomsection\addcontentsline{toc}{section}{#1}%
-  \begin{center}{\fontsize{16pt}{24pt}\selectfont\bfseries #1}\end{center}}
-\newcommand{\sect}[1]{%
-  \phantomsection\addcontentsline{toc}{subsection}{【#1】}%
-  \vspace{0.15cm}\noindent{\bfseries【#1】}\par}
-\newcommand{\figcaption}[1]{%
-  \begin{center}{\fontsize{9.5pt}{12pt}\selectfont #1}\end{center}}
-\makeatletter
-\newcommand{\makerealtoc}{%
-  \thispagestyle{fancy}%
-  \vspace*{-0.9cm}%
-  \begin{center}
-    {\fontsize{18pt}{28pt}\selectfont\bfseries 目录}
-  \end{center}
-  \vspace{0.15cm}
-  \@starttoc{toc}
-}
-\makeatother
+\documentclass{sjjgec}
 
 \begin{document}
-\fontsize{10.5pt}{15.8pt}\selectfont
-
-\begin{titlepage}
-\thispagestyle{fancy}
-\centering
-\vspace*{3.05cm}
-{\fontsize{46pt}{58pt}\selectfont\bfseries 数据结构\par}
-\vspace{3.15cm}
-{\fontsize{34pt}{46pt}\selectfont\bfseries 实验案例\par}
-\vspace{3.45cm}
-{\fontsize{18pt}{28pt}\selectfont\bfseries 主讲老师：卢玲\par}
-\vfill
-{\fontsize{18pt}{28pt}\selectfont\bfseries 计算机科学与技术专业\par}
-\vspace{0.25cm}
-{\fontsize{18pt}{28pt}\selectfont\bfseries 二〇二二年四月\par}
-\vspace{1.9cm}
-\end{titlepage}
-
-\setcounter{page}{2}
-\clearpage
-\makerealtoc
-
-\clearpage
+\cqutBeginReportBody
+\makecover
 \expchapter{实验一\quad 计算两篇文章的相似度}
 \sect{教学目标}
 \noindent\hspace*{2em}知识和能力目标：熟练掌握和应用线性表解决实际问题。价值目标：\par
@@ -128,7 +28,7 @@
 \noindent\hspace*{2em}不同方向。两条线段之间形成一个夹角，如果夹角为 0 度，意味着方向相同、线段重合；如果夹角\par
 \noindent\hspace*{2em}为 90 度，意味着形成直角，方向完全不相似；如果夹角为 180 度，意味着方向正好相反。因此，我们可以通过夹角的大小，来判断向量的相似程度。夹角越小，就代表越相似。\par
 \begin{center}
-\includegraphics[width=0.28\textwidth]{images/exp1-1.png}
+\includegraphics[width=0.28\textwidth]{figures/exp1-1.png}
 \end{center}
 \noindent\hspace*{2em}假定 a 向量是[x1, y1]，b 向量是[x2, y2]，那么可将余弦定理改写成下面的形式：\par
 \begin{equation*}
@@ -181,7 +81,7 @@
 \noindent\hspace*{2em}多年以来，数学家们为证明四色定理绞尽脑汁，所引进的概念与方法刺激了拓扑学与图论的发展。在四色问题研究中，不少新的数学理论和数学计算技巧随之产生，例如将地图的着色问题转化为图论问题，丰富了图论的内容。不仅如此，“四色问题”在有效设计航空班机日程表、设计计算机的编码程序上都起到了推动作用。\par
 \noindent\hspace*{2em}中华人民共和国有 34 个省级行政区，含 23 个省、5 个自治区、4 个直辖市、2 个特别行政区\footnote{中国行政区划（2020 年）. 行政区划网．}。\par
 \begin{center}
-\includegraphics[width=0.85\textwidth]{images/exp2-1.png}
+\includegraphics[width=0.85\textwidth]{figures/exp2-1.png}
 \end{center}\par
 
 \noindent\hspace*{2em}\textbf{23}\textbf{ }个省分别为：河北省、山西省、辽宁省、吉林省、黑龙江省、江苏省、浙江省、安徽省、福建省、江西省、山东省、河南省、湖北省、湖南省、广东省、海南省、四川省、贵州省、云南省、陕西省、甘肃省、青海省、台湾省。\par
@@ -197,7 +97,7 @@
 \noindent\hspace*{2em}染色过程可借助一个栈结构，由于省级行政区数已知为 34，因此可使用顺序栈。\par
 \noindent\hspace*{2em}以下是一个含 7 个地区的地图四染色结果。\par
 \begin{center}
-\includegraphics[width=0.55\textwidth]{images/exp2-2.png}
+\includegraphics[width=0.55\textwidth]{figures/exp2-2.png}
 \end{center}
 \noindent\textbf{染色时不妨总是从 1 号色开始试探}\par
 
@@ -225,7 +125,7 @@
 \noindent\hspace*{2em}操作系统（Operating System，OS）是管理计算机硬件与软件资源的程序，是计算机系统的内核与基石。操作系统需要管理内存、决定系统资源供需的优先次序、控制输入与输出设备、操作网络、管理文件系统等，操作系统也提供一个让用户与系统交互的界面。\par
 \noindent\hspace*{2em}分时操作系统（Time-sharing operating System）是指在一台主机上连接了多个带有显示器和键盘等设备的终端，允许多个用户同时通过自己的终端以交互方式共享使用计算机的系统。在分时操作系统管理下，终端用户通过各自的终端向系统发出命令请求，系统采用时间 片轮转法的方式，来接收每个用户的命令并处理服务请求，同时通过交互方式在终端上向用户显示处理的结果。即系统将 CPU 的执行时间分割为一个个时间段（称为时间片），然后轮流分配给每个用户使用，每个用户程序每次只能在CPU 上运行一个时间片。由于时间间隔很短，每个用户感觉自己独占了计算机。Unix和 Linux 是典型的分时操作系统。\par
 \begin{center}
-\includegraphics[width=0.65\textwidth]{images/exp3-1.png}
+\includegraphics[width=0.65\textwidth]{figures/exp3-1.png}
 \end{center}
 \noindent\hspace*{2em}本问题的任务是：编写程序，模拟实现分时操作系统的时间片轮转调度算法。\par
 \sect{基本思路}
@@ -237,7 +137,7 @@
 \noindent\hspace*{2em}【例】进程 \textit{\textbf{A}}、\textit{\textbf{B}}、\textit{\textbf{C}}、\textit{\textbf{D}}\textit{\textbf{ }}需运行的时间分别为 20\textit{ms}、10 \textit{ms}、15 \textit{ms}、5 \textit{ms}，均在 0 时刻到达。到达次序为 \textit{\textbf{A}}、\textit{\textbf{B}}、\textit{\textbf{C}}、\textit{\textbf{D}}。如果时间片分别为 1 \textit{ms}\textit{ }和 5\textit{ms}，计算各进程的带权周转时间和平均带权周转时间。分析：根据 \textit{\textbf{RR }}算法，图 4.1 表示了进程执行情况。\par
 \begin{figure}[h]
 \centering
-\includegraphics[width=0.95\textwidth]{images/exp3-2.png}
+\includegraphics[width=0.95\textwidth]{figures/exp3-2.png}
 \end{figure}
 
 \noindent\hspace*{2em}进程 \textit{\textbf{i}} 的带权周转时间：$w_i = \dfrac{T_i}{R_i}$，其中 $T_i$ 为周转时间，$R_i$ 为实际运行时间。\par
@@ -284,7 +184,7 @@
 \sect{问题描述}
 \noindent\hspace*{2em}数字图像数据可以用矩阵来表示，因此可以用矩阵理论和矩阵算法对数字图像进行分析和处理。以灰度图像\footnote{灰度图像是一种具有从黑到白 256 级灰度色域或等级的单色图像。该图像中的每个像素用 8 位数据表示，因此像素点值介于黑白间的 256 种灰度中的一种。该图像只有灰度等级，而没有颜色的变化。}为例（图 1）。灰度图像的像素数据就是一个矩阵，矩阵的行对应图像的高（单位为像素），矩阵的列对应图像的宽，矩阵元素对应图像的像素，矩阵元素的值就是像素的灰度值。\par
 \begin{center}
-\includegraphics[width=0.5\textwidth]{images/exp4-1.png}
+\includegraphics[width=0.5\textwidth]{figures/exp4-1.png}
 \end{center}
 \figcaption{图 1 图像像素矩阵}
 \noindent\hspace*{2em}BMP 是一种与硬件设备无关的图像文件格式，采用位映射存储格式。BMP 图像的深度有 1bit（2色）、4bit（16 色）、8bit（256 色）及 24bit（真彩色）。BMP 文件存储位图数据时，图像扫描方式是：在行内按从左到右扫描、在行间从下到上扫描的顺序。Windows 规定图像文件中，一个图像的扫描行所占的字节数必须是 4 的倍数，不足的以 0 填充。\par
@@ -297,19 +197,19 @@
 \begin{center}
 \begin{minipage}{0.22\textwidth}
 \centering
-\includegraphics[width=\linewidth]{images/exp4-2.png}
+\includegraphics[width=\linewidth]{figures/exp4-2.png}
 \end{minipage}\hfill
 \begin{minipage}{0.22\textwidth}
 \centering
-\scalebox{-1}[1]{\includegraphics[width=\linewidth]{images/exp4-2.png}}
+\scalebox{-1}[1]{\includegraphics[width=\linewidth]{figures/exp4-2.png}}
 \end{minipage}\hfill
 \begin{minipage}{0.22\textwidth}
 \centering
-\scalebox{1}[-1]{\includegraphics[width=\linewidth]{images/exp4-2.png}}
+\scalebox{1}[-1]{\includegraphics[width=\linewidth]{figures/exp4-2.png}}
 \end{minipage}\hfill
 \begin{minipage}{0.22\textwidth}
 \centering
-\rotatebox{90}{\includegraphics[width=\linewidth]{images/exp4-2.png}}
+\rotatebox{90}{\includegraphics[width=\linewidth]{figures/exp4-2.png}}
 \end{minipage}
 \end{center}
 
@@ -318,7 +218,7 @@
 \sect{基本思路}
 \noindent\hspace*{2em}读取BMP 图像：一个 BMP 文件的存储形式如下：\par
 \begin{center}
-\includegraphics[width=0.85\textwidth]{images/exp4-3.png}
+\includegraphics[width=0.85\textwidth]{figures/exp4-3.png}
 \end{center}
 
 \noindent\hspace*{2em}主要由以下四部分构成\footnote{相关说明：\url{https://blog.csdn.net/aidem\_brown/article/details/80500637}}\footnote{相关说明：\url{https://blog.csdn.net/qq\_36752072/article/details/78151770}}，因此读取一幅 \textbf{256}\textbf{ }色 \textbf{BMP}\textbf{ }图像时，需分别读取以上四部分信息，存 盘也要保存这四部分信息。第 4 部分为我们实际要处理（镜像和转置）的像素数据：位图全部的像素，是按自下向上，自左向右的顺序排列的\footnote{24 位真彩色位图没有颜色表，所以只有 1、2、4 这三部分。}。\par
@@ -388,12 +288,12 @@ A & B & C & D & E \\ \hline
 \noindent\textbf{假定构建哈夫曼树时，权值最小的结点始终位于左分支上}\par
 \noindent\textbf{进行哈夫曼编码时，约定左分支位 0，右分支为 1}\par
 \begin{center}
-\includegraphics[width=0.4\textwidth]{images/exp5-1.png}
+\includegraphics[width=0.4\textwidth]{figures/exp5-1.png}
 \hspace{1em}
-\includegraphics[width=0.5\textwidth]{images/exp5-2.png}
+\includegraphics[width=0.5\textwidth]{figures/exp5-2.png}
 \end{center}
 \begin{center}
-\includegraphics[width=0.95\textwidth]{images/exp5-3.png}
+\includegraphics[width=0.95\textwidth]{figures/exp5-3.png}
 \end{center}
 \noindent\hspace*{2em}给定文件文件：huffmandata.txt\par
 \noindent\hspace*{2em}\textbf{输}\textbf{文件：}\textbf{huffmandata.zipe}\par
@@ -421,13 +321,13 @@ A & B & C & D & E \\ \hline
 \sect{问题描述}
 \noindent\hspace*{2em}社交网络可抽象为一种图结构。进一步地，从社交网络用户的关注、被关注关系角度观察，可将这种图看成是有向图。例如，如果一个用户 \textit{u}\textit{ }被 100 个粉丝关注，不妨认为 \textit{u}\textit{ }的入度为 100，如果 \textit{u }关注了 1000 个账号，则 \textit{u }的出度为 1000。\par
 \begin{center}
-\includegraphics[width=0.4\textwidth]{images/exp6-1.png}
+\includegraphics[width=0.4\textwidth]{figures/exp6-1.png}
 \hspace{1em}
-\includegraphics[width=0.5\textwidth]{images/exp6-2.png}
+\includegraphics[width=0.5\textwidth]{figures/exp6-2.png}
 \end{center}
 \noindent\hspace*{2em}大 V\footnote{源自百度百科词条：网络大 V}一般指在微博上十分活跃、有着大群粉丝的用户。“V”（Verified）指用户已通过认证，经微博身份认证的账户名后会显示 V 字符。大V 拥有百万计甚至千万计的粉丝，可能成为微博“意见领袖”，带动微博用户活跃度。如果大 V 把未经核实的谣言随意转载引用，则将推动谣言快速传播。\par
 \begin{center}
-\includegraphics[width=0.75\textwidth]{images/exp6-3.png}
+\includegraphics[width=0.75\textwidth]{figures/exp6-3.png}
 \end{center}
 \noindent\hspace*{2em}社会网络\footnote{最初对社会网络感兴趣的是英国著名的人类学家布朗(Radcliffe Brown)。他在对社会结构的关注中，以相对非技术的形式提出了“社会网络”（Social Network）的思想。}（social network）分析中有一个度中心性（\textbf{Degree}\textbf{ }\textbf{Centrality}）指标，是刻画结点中心性（Centrality）的直接度量指标之一：\par
 \noindent\hspace*{2em}度中心性\footnote{社交网络分析中重要指标：\url{https://blog.csdn.net/weixin_43841231/article/details/100114506}}：一个结点的度越大，意味着该结点的度中心性越高，其在网络中就越重要。例如，用户 \textit{u}1 有 20 个微信好友，\textit{u}2 有 50 个好友，则 \textit{u}1 的度中心性大于 \textit{u}2，其社交圈子可能更广。显然，本例是无向图的情形，如果是有向图，则需考虑出度和入度问题。\par
@@ -464,18 +364,18 @@ A & B & C & D & E \\ \hline
 
 \noindent\textbf{\textbf{Result}}\par
 \begin{center}
-\includegraphics[width=0.7\textwidth]{images/exp7-1.png}
+\includegraphics[width=0.7\textwidth]{figures/exp7-1.png}
 \end{center}
 \figcaption{图 1 信息检索过程简图}
 \noindent\hspace*{2em}现在我们聚焦图 1 的“查找索引”环节。显然，为了查找，需构建一个“查找表”，也可叫它 “索引库”。根据用户提交的搜索请求（Query），去查找表中找到相关文档或网页，再通过对网页进行重要性排序等操作，把查询结果反馈给用户。\par
 \noindent\hspace*{2em}在构建查找表时，其策略是构造“文档—词项关联矩阵”（图 2（a））或“词项—文档关联矩阵”（图 2（b））所示。它们的检索效率会有什么不同呢？\par
 \begin{center}
-\includegraphics[width=0.95\textwidth]{images/exp7-3.png}
+\includegraphics[width=0.95\textwidth]{figures/exp7-3.png}
 \end{center}
 \figcaption{图 2 两种查找表构建策略}
 \noindent\hspace*{2em}为保证存储和查找效率，常以如下倒排索引（Inversed Index）的（图 3）方法构造查找表。\par
 \begin{center}
-\includegraphics[width=0.7\textwidth]{images/exp7-2.png}
+\includegraphics[width=0.7\textwidth]{figures/exp7-2.png}
 \end{center}
 \figcaption{图 3 倒排索引结构示例}
 \noindent\textbf{本实验要求：}\par
@@ -487,7 +387,7 @@ A & B & C & D & E \\ \hline
 \noindent\hspace*{2em}MARS 只需返回所有与关键词相关的文本文件名，无需对这些文本进行排序。\par
 \noindent\hspace*{2em}对输出格式无要求，MARS 只需显示相关文本的文件名即可。以下为一种运行情境示例。在控制台输入snow，将检索结果输出到 index.html 文件，可在浏览器中打开 index.html 文件进行浏览。\par
 \begin{center}
-\includegraphics[width=0.95\textwidth]{images/exp7-4.png}
+\includegraphics[width=0.95\textwidth]{figures/exp7-4.png}
 \end{center}
 
 \sect{实验结果}
@@ -511,20 +411,20 @@ A & B & C & D & E \\ \hline
 \sect{问题描述}
 \noindent\hspace*{2em}关键路径（Critical Path）是指设计中从输入到输出经过的延时最长的逻辑路径。在项目计划中，关键路径通常是决定项目工期的进度活动序列，它是项目中最长的路径，即使很小的浮动，也可能直接影响整个项目的最完成时间，因此，优化关键路径是一种优化项目工期的有效方法。\par
 \begin{center}
-\includegraphics[width=0.7\textwidth]{images/exp8-1.png}
+\includegraphics[width=0.7\textwidth]{figures/exp8-1.png}
 \end{center}
 \figcaption{图 1 毕业设计答辩筹备工作计划图}
 \noindent\hspace*{2em}在分析项目的进度计划时，我们通常可以用顶点表示事件，弧表示活动，弧上的权值表示活动持续的时间，由此将项目进度计划抽象为一幅有向图，也称AOE（Activity On Edge Network）网。 AOE 网常用于估算项目完成时间。例如，图 1 是根据毕业设计答辩筹备工作计划绘制的 AOE 网。其中，有 10 个事件 1,2,…,10；14 项活动 a1,a2,…,a14。每个事件表示在它之前的活动已经完成，在它之后的活动可以开始。其中，事件 1 为整个计划的开始（也称源点），事件 10 表示整个计划结束\par
 \noindent （也称汇点）。事件 5 表示活动 a10 和 a13 已经完成，活动 a11 可以开始。弧上的权表示完成该活动所需的时间。如活动 a1 需要 5 个时间单位完成。\par
 \noindent\hspace*{2em}在图 1 中，活动a12 a13 a11 a14 是一条长度为 21 的关键路径，它是毕业设计答辩筹备所需要的最长时间。要注意的是，一个项目中可能有多个、并行的关键路径。\par
-\noindent\hspace*{2em}关键路径方法是由杜邦公司\footnote{关键路径法（CPM）最出现于 1956 年，当时美国杜邦（Du Pont）公司的主要负责人 Morgan Walker 和雷明顿兰德（Remington Rand）公司的数学家 James E. Kelly 研究如何能够采取正确的措施，在减少工期的情况下能尽可能少地增加费用。（\url{https://baike.baidu.com/item/关键路径法}）}发明的。\par
+\noindent\hspace*{2em}关键路径方法是由杜邦公司\footnote{关键路径法（CPM）最出现于 1956 年，当时美国杜邦（Du Pont）公司的主要负责人 Morgan Walker 和雷明顿兰德（Remington Rand）公司的数学家 James E. Kelly 研究如何能够采取正确的措施，在减少工期的情况下能尽可能少地增加费用。（\href{https://baike.baidu.com/item/关键路径法}{百度百科：关键路径法}）}发明的。\par
 \noindent\hspace*{2em}我们通过以下项目的例子\footnote{https://wenku.baidu.com/view/b896d8acad1ffc4ffe4733687e21af45b207fe27.html}来说明如果找到关键路径。该项目是对某公司的办公室重新进行装修，拆掉办公室里面的非承重墙，改造原来的谁、电、气线路，装上智能楼宇控制系统，并更换部分办公家具，请确定项目的关键路径。项目各活动的时间如图 2(a)所示，我们按照图 2(b)所示形式来描述各活动结点，各活动的前后关系如图 3 所示，寻找关键路径的过程如图 4\textasciitilde{}图 7 所示。\par
 \begin{center}
-\includegraphics[width=0.95\textwidth]{images/exp8-2.png}
+\includegraphics[width=0.95\textwidth]{figures/exp8-2.png}
 \end{center}
 \figcaption{图 2 项目活动时间表及活动结点结构}
 \begin{center}
-\includegraphics[width=0.95\textwidth]{images/exp8-3.png}
+\includegraphics[width=0.95\textwidth]{figures/exp8-3.png}
 \end{center}
 \begin{minipage}{0.48\textwidth}
 \centering\figcaption{图 3 工作计划图前后关系及初始状态}
@@ -533,7 +433,7 @@ A & B & C & D & E \\ \hline
 \centering\figcaption{图 4 填写各活动的最开始时间}
 \end{minipage}
 \begin{center}
-\includegraphics[width=0.95\textwidth]{images/exp8-4.png}
+\includegraphics[width=0.95\textwidth]{figures/exp8-4.png}
 \end{center}
 \begin{minipage}{0.48\textwidth}
 \centering\figcaption{图 5 填写各活动的最晚结束时间}
@@ -542,11 +442,11 @@ A & B & C & D & E \\ \hline
 \centering\figcaption{图 6 填写各活动的最晚开始时间}
 \end{minipage}
 \begin{center}
-\includegraphics[width=0.95\textwidth]{images/exp8-5.png}
+\includegraphics[width=0.95\textwidth]{figures/exp8-5.png}
 \end{center}
 \figcaption{图 7 填写各活动的浮动时间}
 \begin{center}
-\includegraphics[width=0.95\textwidth]{images/exp8-6.png}
+\includegraphics[width=0.95\textwidth]{figures/exp8-6.png}
 \end{center}
 \figcaption{图 8 依据事件（顶点）的拓扑序列计算各项时间}
 \noindent\hspace*{2em}本问题的任务是：\par
